@@ -1,0 +1,10 @@
+---
+interface Props { active?: string }
+const { active = "" } = Astro.props;
+---
+<header id="hd"><div class="w">
+<a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo AMS"><span>AMS<small>AURORA MOBILITY SOLUTIONS</small></span></a>
+<nav aria-label="Menu chính"><a class:list={[{ on: active === "index.html" }]} href="index.html">Trang chủ</a><div class="dd"><a class:list={[{ on: active === "ca-nhan.html" }]} href="ca-nhan.html">Số cá nhân</a><div class="sm"><a href="credit.html">Credit Service</a><a href="multimedia.html">Multimedia</a><a href="vas.html">VAS</a></div></div><div class="dd"><a class:list={[{ on: active === "doanh-nghiep.html" }]} href="doanh-nghiep.html">Số doanh nghiệp</a><div class="sm"><a href="doanh-nghiep.html#similarweb">Similarweb</a><a href="doanh-nghiep.html#bao-hanh">Bảo hành điện tử</a><a href="doanh-nghiep.html#i365">Giáo dục i365 Edu</a></div></div><a class:list={[{ on: active === "tin-tuc.html" }]} href="tin-tuc.html">Tin tức</a><a class:list={[{ on: active === "lien-he.html" }]} href="lien-he.html">Liên hệ</a><div class="dd"><a class:list={[{ on: active === "chinh-sach.html" }]} href="chinh-sach.html">Chính sách</a><div class="sm"><a href="bao-ve-du-lieu.html">Chính sách bảo vệ dữ liệu cá nhân</a><a href="dieu-khoan-sms.html">Điều khoản sử dụng dịch vụ SMS</a></div></div></nav>
+<a class="btn" href="lien-he.html">Liên hệ tư vấn</a>
+<button class="mb" type="button" aria-label="Mở menu" onclick="document.getElementById('hd').classList.toggle('o')">Menu</button>
+</div></header>
