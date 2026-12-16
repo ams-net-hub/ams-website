@@ -1,6 +1,6 @@
 # AMS Website
 
-Website tĩnh chính thức của Công ty cổ phần AMS (https://ams.net.vn), xây dựng bằng [Astro](https://astro.build) và triển khai trên Cloudflare.
+Website tĩnh chính thức của Công ty cổ phần AMS (https://ams.com.vn), xây dựng bằng [Astro](https://astro.build) và triển khai trên Cloudflare.
 
 ## Chạy trên máy
 
