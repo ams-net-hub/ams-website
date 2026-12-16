@@ -1,0 +1,8 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Liên hệ – AMS" active="lien-he.html">
+<div class="pg"><div class="ph"><div class="w"><h1>Liên hệ</h1><p>Trao đổi với AMS về giải pháp cho nhà mạng và doanh nghiệp.</p></div></div><section><div class="w"><div class="g2"><form class="f" id="cf"><input name="n" placeholder="Họ tên" required><input name="e" type="email" placeholder="Email" required><input name="s" placeholder="Tiêu đề" required><textarea name="m" rows="6" placeholder="Nội dung" required></textarea><button class="btn" type="submit">Gửi yêu cầu</button></form><div style="display:grid;gap:18px"><div class="pk"><h3>Trụ sở chính</h3><p>Nhà số 10, Ngõ 7, Phố Nguyễn Khả Trạc, phường Mai Dịch, Cầu Giấy, Hà Nội</p></div><div class="pk"><h3>Văn phòng giao dịch</h3><p>Tầng 3, số 166 phố Trần Vỹ, phường Phú Diễn, Hà Nội<br>Hotline: +(84-24) 3795 66 22<br>Email: info@ams.net.vn</p></div><div class="pk"><h3>Văn phòng đại diện tại TP.HCM</h3><p>Officetel 7.08, tòa nhà Orchard Garden, số 128 Hồng Hà, phường 9, Phú Nhuận, TP.HCM</p></div></div></div></div></section></div>
+
+<script is:inline slot="scripts">document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var f=e.target;location.href='mailto:info@ams.net.vn?subject='+encodeURIComponent(f.s.value)+'&body='+encodeURIComponent(f.m.value+'\n\n'+f.n.value+' <'+f.e.value+'>')})</script>
+</Base>

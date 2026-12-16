@@ -1,0 +1,43 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import TopBar from "../components/TopBar.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: string;
+  topBar?: boolean;
+}
+const { title, description, active = "", topBar = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+<link rel="canonical" href={canonical}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+{description && <meta property="og:description" content={description}>}
+<meta property="og:url" content={canonical}>
+<link rel="icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+{topBar && <TopBar />}
+<Header active={active} />
+<main id="top">
+<slot />
+</main>
+<Footer />
+<script is:inline>document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('hd').classList.remove('o')})})</script>
+<slot name="scripts" />
+</body>
+</html>

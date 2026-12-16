@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ams-website",
+  "compatibility_date": "2026-12-16",
+  // Website tĩnh: chỉ phục vụ file trong dist/, không có code chạy phía server
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
