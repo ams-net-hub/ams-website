@@ -37,7 +37,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <slot />
 </main>
 <Footer />
-<script is:inline>document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('hd').classList.remove('o')})})</script>
-<slot name="scripts" />
+<script is:inline src="/assets/site.js" defer></script>
 </body>
 </html>
