@@ -1,4 +1,6 @@
 ---
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import TopBar from "../components/TopBar.astro";
@@ -9,6 +11,9 @@ interface Props {
   active?: string;
   topBar?: boolean;
 }
+// Gắn mã phiên bản theo nội dung file: CSS/JS đổi thì trình duyệt tự tải bản mới
+const versioned = (path: string) =>
+  `${path}?v=${createHash("sha256").update(readFileSync(`public${path}`)).digest("hex").slice(0, 8)}`;
 const { title, description, active = "", topBar = false } = Astro.props;
 const cleanPath = Astro.url.pathname.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, "");
 const canonical = new URL(cleanPath, Astro.site);
@@ -29,7 +34,7 @@ const canonical = new URL(cleanPath, Astro.site);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href={versioned("/assets/styles.css")}>
 </head>
 <body>
 {topBar && <TopBar />}
@@ -38,6 +43,6 @@ const canonical = new URL(cleanPath, Astro.site);
 <slot />
 </main>
 <Footer />
-<script is:inline src="/assets/site.js" defer></script>
+<script is:inline src={versioned("/assets/site.js")} defer></script>
 </body>
 </html>
