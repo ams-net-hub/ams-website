@@ -187,3 +187,9 @@ form.f .btn{justify-self:start}
 header.o .sm{display:flex}
 header.o nav{max-height:calc(100vh - 76px);overflow:auto;align-items:stretch}.dd{width:100%}
 header.o nav a{width:100%}}
+/* Header: nút và tên thương hiệu luôn trên một dòng */
+header .btn{flex-shrink:0;white-space:nowrap;padding:9px 18px;font-size:14px;border-radius:10px}
+@media (min-width:1001px){header .brand{flex-shrink:0}header .brand small{white-space:nowrap}}
+@media (min-width:1001px) and (max-width:1240px){
+header .w{gap:16px}nav{gap:0;font-size:14px}nav a{padding:8px 8px}
+header .brand small{font-size:10px;letter-spacing:.02em}header .btn{padding:8px 14px;font-size:13.5px}}
