@@ -89,7 +89,8 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:800}
 .tl b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--b);margin-bottom:10px}
 .tl p{font-size:14.5px;color:var(--mute)}.tl p+p{margin-top:8px}
 .news{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.news a{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:200px;transition:.2s}
+.news a,.news article{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:200px;transition:.2s}
+.news article{min-height:0}
 .news a:hover{border-color:var(--a)}.news time{font-size:13px;color:var(--mute)}.news h3{font-size:19px;line-height:1.35;letter-spacing:-.01em}.news .m{margin-top:auto;color:var(--b);font-weight:700;font-size:14px}
 .band{background:linear-gradient(120deg,var(--c),var(--a));color:#fff;border-radius:28px;padding:64px;text-align:center}
 .band h2{max-width:720px;margin:0 auto}.band p{margin:16px auto 0;max-width:560px;opacity:.9}
@@ -179,7 +180,7 @@ form.f .btn{justify-self:start}
 .tw table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--sf)}
 .tw th,.tw td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tw th{background:var(--bg);font-weight:700}.tw td:first-child,.tw th:first-child{width:56px}
-.news a time{display:block}
+.news a time,.news article time{display:block}
 @media (max-width:1000px){
 .g2,.g3{grid-template-columns:1fr}
 .dd{display:block;height:auto}nav{height:auto}.dd>a::after{display:none}
