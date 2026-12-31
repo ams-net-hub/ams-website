@@ -10,7 +10,8 @@ interface Props {
   topBar?: boolean;
 }
 const { title, description, active = "", topBar = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const cleanPath = Astro.url.pathname.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, "");
+const canonical = new URL(cleanPath, Astro.site);
 ---
 <!DOCTYPE html>
 <html lang="vi">
